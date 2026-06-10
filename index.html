@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To My Best Friend ❤️</title>
+    
+    <!-- Google Fonts for cute and readable typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Canvas for dynamic particle effects (hearts, stars, confetti) -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Decorative Animated Background Blobs -->
+    <div class="bg-blobs">
+        <div class="blob blob-pink"></div>
+        <div class="blob blob-purple"></div>
+        <div class="blob blob-blue"></div>
+    </div>
+
+    <!-- Main Container for the SPA -->
+    <main id="app-container">
+
+        <!-- 1. LANDING SCREEN -->
+        <section id="screen-landing" class="screen active">
+            <div class="card glassmorphism">
+                <div class="character-container">
+                    <!-- Cute Animated Dog/Cat SVG -->
+                    <svg class="cute-character idle" viewBox="0 0 200 200" width="150" height="150">
+                        <g id="dog-body">
+                            <!-- Ears -->
+                            <path class="dog-ear-left" d="M 50 60 Q 20 40 40 100 Q 55 100 50 60" fill="#E6C594"/>
+                            <path class="dog-ear-right" d="M 150 60 Q 180 40 160 100 Q 145 100 150 60" fill="#E6C594"/>
+                            <!-- Head -->
+                            <circle cx="100" cy="100" r="55" fill="#FCEAD2"/>
+                            <!-- Inner Head Patch -->
+                            <path d="M 80 50 Q 100 70 120 50 Q 105 130 80 50" fill="#E6C594" opacity="0.8"/>
+                            <!-- Eyes -->
+                            <g class="dog-eyes">
+                                <ellipse class="dog-eye eye-left" cx="75" cy="95" rx="6" ry="7" fill="#2E2E2E"/>
+                                <ellipse class="dog-eye eye-right" cx="125" cy="95" rx="6" ry="7" fill="#2E2E2E"/>
+                                <circle cx="73" cy="93" r="2" fill="#FFFFFF"/>
+                                <circle cx="123" cy="93" r="2" fill="#FFFFFF"/>
+                            </g>
+                            <!-- Cheeks -->
+                            <circle class="blush" cx="62" cy="110" r="7" fill="#FFB7B2" opacity="0.6"/>
+                            <circle class="blush" cx="138" cy="110" r="7" fill="#FFB7B2" opacity="0.6"/>
+                            <!-- Snout & Nose -->
+                            <ellipse cx="100" cy="110" rx="14" ry="9" fill="#FFFFFF"/>
+                            <polygon points="94,106 106,106 100,112" fill="#2E2E2E"/>
+                            <!-- Mouth -->
+                            <path d="M 94 112 Q 100 118 100 113 Q 100 118 106 112" fill="none" stroke="#2E2E2E" stroke-width="2.5" stroke-linecap="round"/>
+                        </g>
+                    </svg>
+                </div>
+                
+                <!-- Typing Text Container -->
+                <div class="text-container">
+                    <h1 id="landing-title" class="typing-text"></h1>
+                </div>
+
+                <!-- Navigation Action Buttons -->
+                <div class="button-group fade-in-buttons">
+                    <button id="btn-good" class="btn btn-primary" aria-label="I am good">😊 I'm Good</button>
+                    <button id="btn-not-good" class="btn btn-secondary" aria-label="I am not good">😔 I'm Not Good</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. GOOD PATH SCREEN -->
+        <section id="screen-good-path" class="screen">
+            <div class="card glassmorphism">
+                <div class="character-container">
+                    <!-- Happy Character (SVG) -->
+                    <svg class="cute-character happy" viewBox="0 0 200 200" width="150" height="150">
+                        <g id="dog-happy-body">
+                            <!-- Wiggling Ears -->
+                            <path class="dog-ear-left-happy" d="M 50 60 Q 15 50 35 95 Q 55 95 50 60" fill="#E6C594"/>
+                            <path class="dog-ear-right-happy" d="M 150 60 Q 185 50 165 95 Q 145 95 150 60" fill="#E6C594"/>
+                            <!-- Head -->
+                            <circle cx="100" cy="100" r="55" fill="#FCEAD2"/>
+                            <!-- Inner Head Patch -->
+                            <path d="M 80 50 Q 100 70 120 50 Q 105 130 80 50" fill="#E6C594" opacity="0.8"/>
+                            <!-- Happy Eyes (curved lines) -->
+                            <path d="M 68 95 Q 75 88 82 95" fill="none" stroke="#2E2E2E" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M 118 95 Q 125 88 132 95" fill="none" stroke="#2E2E2E" stroke-width="4" stroke-linecap="round"/>
+                            <!-- Cheeks -->
+                            <circle class="blush pulsing" cx="60" cy="108" r="9" fill="#FF8FAB"/>
+                            <circle class="blush pulsing" cx="140" cy="108" r="9" fill="#FF8FAB"/>
+                            <!-- Snout & Nose -->
+                            <ellipse cx="100" cy="108" rx="14" ry="9" fill="#FFFFFF"/>
+                            <polygon points="94,104 106,104 100,110" fill="#2E2E2E"/>
+                            <!-- Happy Mouth (Open) -->
+                            <path d="M 94 110 Q 100 124 106 110 Z" fill="#FFB7B2" stroke="#2E2E2E" stroke-width="2"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Heartwarming Messages Placeholder -->
+                <div class="message-box">
+                    <p id="good-message" class="message-text"></p>
+                </div>
+
+                <div class="button-group">
+                    <button id="btn-good-continue" class="btn btn-primary hidden-btn">🎁 Continue</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. GOOD PATH SECOND SCREEN (COMPLIMENTS) -->
+        <section id="screen-compliments" class="screen">
+            <div class="container-compliments">
+                <h2 class="section-title">A Little Reminder... ✨</h2>
+                
+                <div class="compliment-deck">
+                    <!-- Compliment Cards will be shown here sequentially -->
+                    <div class="compliment-card glassmorphism" style="--card-index: 1;">
+                        <span class="card-icon">💪</span>
+                        <h3>You are strong</h3>
+                    </div>
+                    <div class="compliment-card glassmorphism" style="--card-index: 2;">
+                        <span class="card-icon">❤️</span>
+                        <h3>You are kind</h3>
+                    </div>
+                    <div class="compliment-card glassmorphism" style="--card-index: 3;">
+                        <span class="card-icon">✨</span>
+                        <h3>You are beautiful inside and out</h3>
+                    </div>
+                    <div class="compliment-card glassmorphism" style="--card-index: 4;">
+                        <span class="card-icon">🌈</span>
+                        <h3>You deserve the best</h3>
+                    </div>
+                    <div class="compliment-card glassmorphism" style="--card-index: 5;">
+                        <span class="card-icon">🌸</span>
+                        <h3>Never stop being yourself</h3>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button id="btn-open-special" class="btn btn-primary hidden-btn">🎁 Open Special Card</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. NOT GOOD PATH SCREEN -->
+        <section id="screen-not-good" class="screen">
+            <div class="card glassmorphism">
+                <div class="character-container">
+                    <!-- Sad SVG Character -->
+                    <svg class="cute-character sad" viewBox="0 0 200 200" width="150" height="150">
+                        <g id="dog-sad-body">
+                            <!-- Drooping Ears -->
+                            <path class="dog-ear-left-sad" d="M 50 65 Q 10 70 30 115 Q 48 110 50 65" fill="#E6C594"/>
+                            <path class="dog-ear-right-sad" d="M 150 65 Q 190 70 170 115 Q 152 110 150 65" fill="#E6C594"/>
+                            <!-- Head -->
+                            <circle cx="100" cy="100" r="55" fill="#FCEAD2"/>
+                            <!-- Inner Head Patch -->
+                            <path d="M 80 50 Q 100 70 120 50 Q 105 130 80 50" fill="#E6C594" opacity="0.8"/>
+                            <!-- Sad Eyes (downward arches/drooping) -->
+                            <path d="M 68 98 Q 75 104 82 98" fill="none" stroke="#2E2E2E" stroke-width="3.5" stroke-linecap="round"/>
+                            <path d="M 118 98 Q 125 104 132 98" fill="none" stroke="#2E2E2E" stroke-width="3.5" stroke-linecap="round"/>
+                            <!-- Tears -->
+                            <path class="tear animate-tear" d="M 72 104 Q 72 112 75 112 Q 78 112 78 104 Z" fill="#B2F0FF"/>
+                            <!-- Cheeks -->
+                            <circle class="blush" cx="62" cy="112" r="6" fill="#FFB7B2" opacity="0.4"/>
+                            <circle class="blush" cx="138" cy="112" r="6" fill="#FFB7B2" opacity="0.4"/>
+                            <!-- Snout & Nose -->
+                            <ellipse cx="100" cy="112" rx="14" ry="9" fill="#FFFFFF"/>
+                            <polygon points="94,108 106,108 100,114" fill="#2E2E2E"/>
+                            <!-- Sad Mouth -->
+                            <path d="M 94 120 Q 100 115 106 120" fill="none" stroke="#2E2E2E" stroke-width="2.5" stroke-linecap="round"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Comforting Messages -->
+                <div class="message-box">
+                    <p id="sad-message" class="message-text"></p>
+                </div>
+
+                <div class="button-group">
+                    <button id="btn-sad-continue" class="btn btn-primary hidden-btn">❤️ Continue</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. SUPPORT SCREEN -->
+        <section id="screen-support" class="screen">
+            <div class="card glassmorphism">
+                <div class="character-container">
+                    <!-- Cute SVG Doctor illustration -->
+                    <svg class="cute-character doctor" viewBox="0 0 200 200" width="150" height="150">
+                        <g>
+                            <!-- Doctor Hat / Cap -->
+                            <rect x="70" y="25" width="60" height="30" rx="5" fill="#A5F3FC"/>
+                            <circle cx="100" cy="40" r="10" fill="#FFFFFF"/>
+                            <!-- Red Cross on Cap -->
+                            <rect x="97" y="33" width="6" height="14" fill="#FF8FAB"/>
+                            <rect x="93" y="37" width="14" height="6" fill="#FF8FAB"/>
+                            
+                            <!-- Head (Cute Bear) -->
+                            <circle cx="100" cy="105" r="50" fill="#E6C594"/>
+                            <!-- Ears -->
+                            <circle cx="60" cy="70" r="18" fill="#E6C594"/>
+                            <circle cx="60" cy="70" r="10" fill="#FCEAD2"/>
+                            <circle cx="140" cy="70" r="18" fill="#E6C594"/>
+                            <circle cx="140" cy="70" r="10" fill="#FCEAD2"/>
+                            
+                            <!-- Eyes -->
+                            <circle cx="80" cy="100" r="5" fill="#2E2E2E"/>
+                            <circle cx="120" cy="100" r="5" fill="#2E2E2E"/>
+                            
+                            <!-- Blush -->
+                            <circle cx="70" cy="112" r="6" fill="#FFB7B2" opacity="0.6"/>
+                            <circle cx="130" cy="112" r="6" fill="#FFB7B2" opacity="0.6"/>
+                            
+                            <!-- Snout & Nose -->
+                            <ellipse cx="100" cy="115" rx="12" ry="8" fill="#FFFFFF"/>
+                            <ellipse cx="100" cy="113" rx="6" ry="4" fill="#2E2E2E"/>
+                            <!-- Mouth -->
+                            <path d="M 96 117 Q 100 121 104 117" fill="none" stroke="#2E2E2E" stroke-width="2" stroke-linecap="round"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Support message content -->
+                <div class="message-box support-box">
+                    <p class="support-text animate-text-1">If something is bothering you deeply, please talk to someone you trust.</p>
+                    <p class="support-text animate-text-2">Asking for help is a sign of strength, not weakness.</p>
+                    <p class="support-text animate-text-3">You don't have to carry everything alone.</p>
+                    <p class="support-text animate-text-4">You deserve support and care.</p>
+                </div>
+
+                <div class="button-group">
+                    <button id="btn-support-continue" class="btn btn-primary">💖 One More Thing</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. FINAL CARD SCREEN -->
+        <section id="screen-final-card" class="screen">
+            <!-- Glassmorphism Card -->
+            <div class="card glassmorphism final-letter-card">
+                <!-- Image Container with fallback rendering -->
+                <div class="img-wrapper">
+                    <img id="friend-image" src="assets/bestfriend.jpg" alt="To My Favorite Person" class="letter-image" onerror="this.style.display='none'; document.getElementById('friend-img-fallback').style.display='flex';">
+                    <!-- Fallback SVG in case image file is deleted or missing -->
+                    <div id="friend-img-fallback" class="img-fallback" style="display: none;">
+                        <svg viewBox="0 0 300 200" width="100%" height="100%">
+                            <rect width="100%" height="100%" fill="url(#fallbackGrad)"/>
+                            <defs>
+                                <linearGradient id="fallbackGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#FFE5EC"/>
+                                    <stop offset="100%" stop-color="#E8DBFC"/>
+                                </linearGradient>
+                            </defs>
+                            <circle cx="120" cy="100" r="35" fill="#FFB7B2" opacity="0.8"/>
+                            <circle cx="180" cy="100" r="35" fill="#D8B4F8" opacity="0.8"/>
+                            <path d="M 150 90 Q 150 80 140 80 Q 130 80 130 90 Q 130 105 150 120 Q 170 105 170 90 Q 170 80 160 80 Q 150 80 150 90" fill="#FF8FAB"/>
+                            <text x="150" y="150" font-family="'Fredoka', sans-serif" font-size="14" fill="#6B5B95" text-anchor="middle">Best Friends Forever</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="letter-body">
+                    <h2>To My Favorite Person ❤️</h2>
+                    <div class="letter-scrollable">
+                        <p>Thank you for being such an amazing part of my life.</p>
+                        <p>Your kindness, support, laughter and presence mean more than you know.</p>
+                        <p>Even though we may not have a picture together, we have countless memories that are special to me.</p>
+                        <p>Whether today was a good day or a bad day, I hope this little website made you smile.</p>
+                        <p>Never forget how valuable and appreciated you are.</p>
+                        <p class="highlight-text">Sending lots of hugs, happiness and positive vibes 🤗❤️</p>
+                    </div>
+                </div>
+
+                <div class="button-group final-card-buttons">
+                    <button id="btn-close-card" class="btn btn-secondary">💌 Close Card</button>
+                    <button id="btn-gift" class="btn btn-primary pulse-highlight">🎁 Gift</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. GIFT REVEAL SCREEN -->
+        <section id="screen-gift" class="screen">
+            <div class="card glassmorphism gift-reveal-card">
+                
+                <!-- Suspense Phase Elements -->
+                <div id="gift-suspense" class="gift-suspense-container">
+                    <h1 class="suspense-text" id="suspense-msg"></h1>
+                    <div class="gift-box-wrapper" id="gift-box-anim">
+                        <!-- SVG Gift Box for opening animation -->
+                        <svg class="svg-gift-box" viewBox="0 0 100 100" width="120" height="120">
+                            <!-- Lid -->
+                            <g class="gift-lid">
+                                <rect x="20" y="20" width="60" height="15" fill="#FF8FAB" rx="2"/>
+                                <!-- Bow -->
+                                <path d="M 50 20 Q 40 5 30 15 Q 40 20 50 20 Q 60 20 70 15 Q 60 5 50 20" fill="#FFB7B2" stroke="#2E2E2E" stroke-width="1.5"/>
+                                <circle cx="50" cy="20" r="4" fill="#FFB7B2"/>
+                            </g>
+                            <!-- Box Body -->
+                            <g class="gift-body">
+                                <rect x="25" y="35" width="50" height="45" fill="#D8B4F8" rx="2"/>
+                                <!-- Ribbon -->
+                                <rect x="45" y="35" width="10" height="45" fill="#FF8FAB"/>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Gift Revealed Phase Elements -->
+                <div id="gift-content" class="gift-content-container hide">
+                    <div class="gift-img-container">
+                        <div class="gift-glow"></div>
+                        <img id="watch-image" src="assets/watch.jpg" alt="A Special Gift For You" class="gift-image" onerror="this.style.display='none'; document.getElementById('watch-img-fallback').style.display='flex';">
+                        <!-- Fallback SVG in case image file is deleted or missing -->
+                        <div id="watch-img-fallback" class="img-fallback" style="display: none;">
+                            <svg viewBox="0 0 200 200" width="100%" height="100%">
+                                <circle cx="100" cy="100" r="80" fill="url(#watchFallbackGrad)" opacity="0.9"/>
+                                <defs>
+                                    <linearGradient id="watchFallbackGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#E8DBFC"/>
+                                        <stop offset="100%" stop-color="#FFE5EC"/>
+                                    </linearGradient>
+                                </defs>
+                                <!-- Strap -->
+                                <rect x="85" y="30" width="30" height="140" rx="10" fill="#FFB7B2"/>
+                                <!-- Watch Face Outer -->
+                                <circle cx="100" cy="100" r="45" fill="#FFFFFF" stroke="#D8B4F8" stroke-width="4"/>
+                                <circle cx="100" cy="100" r="38" fill="#FCEAD2"/>
+                                <!-- Watch Hands -->
+                                <line x1="100" y1="100" x2="100" y2="78" stroke="#2E2E2E" stroke-width="3" stroke-linecap="round"/>
+                                <line x1="100" y1="100" x2="118" y2="100" stroke="#2E2E2E" stroke-width="2.5" stroke-linecap="round"/>
+                                <circle cx="100" cy="100" r="4" fill="#FF8FAB"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="gift-details">
+                        <h2>⌚ A Special Gift For You</h2>
+                        <p class="gift-subtitle">This isn't just a watch.</p>
+                        <p>It's a reminder that every moment is precious.</p>
+                        <p>And that special people deserve special gifts ❤️</p>
+                    </div>
+
+                    <div class="button-group">
+                        <button id="btn-final-msg" class="btn btn-primary">💖 Final Message</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 8. ULTIMATE ENDING SCREEN -->
+        <section id="screen-ending" class="screen">
+            <div class="card glassmorphism final-ending-card">
+                <div class="ending-content">
+                    <p class="ending-line highlight">The real gift isn't the watch...</p>
+                    <p class="ending-line delay-1">The real gift is having someone as wonderful as you in my life ❤️</p>
+                    <p class="ending-line delay-2">Thank you for being my best friend.</p>
+                    <p class="ending-line delay-3">I hope this website becomes a memory you never forget.</p>
+                    
+                    <div class="emojis-ending delay-4">
+                        <span>🤗</span><span>❤️</span><span>✨</span>
+                    </div>
+                </div>
+
+                <div class="button-group delay-5">
+                    <button id="btn-replay" class="btn btn-secondary" aria-label="Experience again">🔄 Experience Again</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Script File -->
+    <script src="script.js"></script>
+</body>
+</html>
